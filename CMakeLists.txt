@@ -13,19 +13,9 @@
 # You should have received a copy of the GNU General Public License
 # along with MAXFLOW.  If not, see <http://www.gnu.org/licenses/>.
 
+CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
 
 PROJECT("maxflow")
-
-CMAKE_MINIMUM_REQUIRED(VERSION 2.8.5 FATAL_ERROR)
-
-if(COMMAND cmake_policy)
-  cmake_policy(SET CMP0003 NEW)
-  cmake_policy(SET CMP0012 NEW)
-  IF(${CMAKE_VERSION} VERSION_GREATER 3.0.0) 
-    cmake_policy(SET CMP0042 NEW)
-  ENDIF()
-endif(COMMAND cmake_policy)
-
 
 SET(PACKAGE_NAME "maxflow")
 SET(MAJOR_VERSION 3)
