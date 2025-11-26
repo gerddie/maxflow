@@ -130,6 +130,24 @@ public:
 	// FOR DESCRIPTION OF changed_list, SEE remove_from_changed_list().
 	flowtype maxflow(bool reuse_trees = false, Block<node_id>* changed_list = NULL);
 
+    // Alternative to maxflow(). You must first call maxflow_prepare()
+    // with the same arguments you would have passed on maxflow(), then
+    // call maxflow_compute() in a loop, for as long as it doesn't
+    // return 0. This can be used when you wish to get approximate
+    // progression information, for instance to give GUI feedback.
+    // The returned progress value is a float between 0.0 and 1.0.
+    // Usage example:
+    //
+    // float progress;
+    // g->maxflow_prepare();
+    // while (g->maxflow_compute(&progress))
+    //  report_progression(progress);
+    //
+    // IMPORTANT: do not mix maxflow() and maxflow_prepare/maxflow_compute().
+    void maxflow_prepare(bool reuse_trees = false, Block<node_id>* changed_list = NULL);
+    bool maxflow_compute(float *progress);
+
+
 	// After the maxflow is computed, this function returns to which
 	// segment the node 'i' belongs (Graph<captype,tcaptype,flowtype>::SOURCE or Graph<captype,tcaptype,flowtype>::SINK).
 	//
@@ -361,6 +379,14 @@ private:
 	void process_sink_orphan(node *i);
 
 	void test_consistency(node* current_node=NULL); // debug function
+
+    bool computing;
+    node *compute_node;
+    bool  compute_reuse_trees;
+    int   compute_max;
+    int   compute_iteration;
+    int   compute_prev_progress;
+    int   compute_step;
 };
 
 
